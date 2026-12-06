@@ -1,13 +1,24 @@
-# ObservaStack
+# ObservaStack — SLO Latency Lab
 
-![How far over budget is latency? Compare each service’s 95th-percentile latency with its target in milliseconds. service: api   ·   p95 ms: 320   ·   target ms: 250   ·   over budget ms: 70](assets/project-illustration.jpg)
+![Project illustration](assets/project-illustration.jpg)
 
-**Portfolio project #16**  
-**Target roles:** Cloud & DevOps  
-**Suggested stack:** Prometheus, Grafana, CloudWatch, Python
+## Problem and solution
+Calculates nearest-rank p95 latency and evaluates it against a configurable service-level objective. Designed as a local monitoring exercise with synthetic samples.
 
-## Status
-Starter scaffold. Define requirements, implement the core workflow, add tests, document setup and limitations, and include only results you have actually measured.
+```mermaid
+flowchart LR
+ A[Input] --> B[Validation]
+ B --> C[Decision logic]
+ C --> D[Result]
+```
 
-## Data and security
-Use synthetic or authorized data only. Keep API keys in environment variables and do not commit credentials or personal/confidential data.
+## Quick start
+Python 3.11+; no third-party dependencies.
+
+```bash
+python slo_monitor.py 100 210 320 --target 250
+python -m unittest discover -s tests
+```
+
+## Limitations and next steps
+A Prometheus/Grafana stack, instrumented service, and live incident alerting are not included in this baseline.
